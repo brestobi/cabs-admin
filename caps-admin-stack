@@ -1,0 +1,792 @@
+# 🚀 Super Prompt for Cabs Admin Website
+
+Here's a **comprehensive, production-grade super prompt** for building the admin website using the **best stack** optimized for two-person team + Supabase backend.
+
+---
+
+## 🏆 Recommended Stack (Optimal for Admin Website)
+
+| Component | Technology | Why Best |
+|-----------|------------|----------|
+| **Framework** | **Next.js 14+ (App Router)** | SSR for real-time data, built-in API routes, optimal SEO for support pages |
+| **UI Library** | **shadcn/ui + Tailwind CSS** | Production-ready components, full customization, dark mode built-in |
+| **State Management** | **TanStack Query (React Query)** | Perfect for Supabase real-time + server state |
+| **Real-time** | **Supabase Realtime + SWR** | Live driver tracking, instant updates |
+| **Tables** | **TanStack Table (React Table)** | Virtual scrolling, sorting, filtering, export |
+| **Charts** | **Recharts + Tremor** | Beautiful earnings graphs, driver analytics |
+| **Forms** | **React Hook Form + Zod** | Type-safe validation, complex driver verification forms |
+| **Maps** | **Mapbox GL JS** | Better performance than Google Maps for 100+ live drivers |
+| **File Uploads** | **Supabase Storage + Uppy** | Direct uploads to Supabase with progress |
+| **Authentication** | **NextAuth.js + Supabase Provider** | Session management, role-based access |
+| **Payments** | **Stripe Connect Dashboard** | Embedded Stripe Connect for driver payouts |
+| **Notifications** | **React Hot Toast + OneSignal** | Toast notifications + admin alerts |
+| **Deployment** | **Vercel** | Automatic preview deploys, edge functions |
+
+---
+
+## 📋 The Super Prompt (Copy & Paste)
+
+```markdown
+You are an expert full-stack developer building a production-ready **Cabs Admin Website** for a ride-hailing platform. This admin panel manages passengers, drivers, bookings, payments, and real-time fleet tracking.
+
+## PROJECT OVERVIEW
+- **Purpose**: Admin dashboard for Cabs platform (passenger + driver mobile apps)
+- **Backend**: Supabase (PostgreSQL, Auth, Storage, Realtime)
+- **Primary Users**: Admin staff, Support agents, Finance team
+- **Scale**: Support for 1000+ concurrent drivers, 10,000+ daily bookings
+
+## TECH STACK (STRICT - NO SUBSTITUTIONS)
+
+### Core Framework
+```json
+{
+  "framework": "Next.js 14.1.0 (App Router)",
+  "language": "TypeScript 5.3+",
+  "styling": "Tailwind CSS 3.4 + shadcn/ui",
+  "packageManager": "pnpm (recommended) or npm"
+}
+```
+
+### Dependencies (package.json)
+```json
+{
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "@supabase/realtime-js": "^2.9.0",
+    "@tanstack/react-query": "^5.12.0",
+    "@tanstack/react-table": "^8.10.0",
+    "next": "14.1.0",
+    "next-auth": "^4.24.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-hook-form": "^7.49.0",
+    "zod": "^3.22.0",
+    "recharts": "^2.10.0",
+    "mapbox-gl": "^3.2.0",
+    "react-map-gl": "^7.1.0",
+    "date-fns": "^3.0.0",
+    "sonner": "^1.3.0",
+    "lucide-react": "^0.309.0",
+    "recharts": "^2.10.3",
+    "@tremor/react": "^3.10.0",
+    "react-hot-toast": "^2.4.1",
+    "csv-export": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^8.0.0",
+    "postcss": "^8.4.0",
+    "prettier": "^3.1.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.3.0"
+  }
+}
+```
+
+## FOLDER STRUCTURE (MANDATORY)
+```
+admin-cabs/
+├── app/
+│   ├── (auth)/
+│   │   ├── login/
+│   │   │   └── page.tsx
+│   │   ├── register/
+│   │   │   └── page.tsx
+│   │   └── layout.tsx
+│   ├── (dashboard)/
+│   │   ├── layout.tsx (with Sidebar + Header)
+│   │   ├── page.tsx (Main Dashboard)
+│   │   ├── drivers/
+│   │   │   ├── page.tsx (List all drivers)
+│   │   │   ├── [id]/
+│   │   │   │   └── page.tsx (Driver details)
+│   │   │   └── verify/
+│   │   │       └── page.tsx (Verification queue)
+│   │   ├── passengers/
+│   │   │   ├── page.tsx
+│   │   │   └── [id]/
+│   │   │       └── page.tsx
+│   │   ├── bookings/
+│   │   │   ├── page.tsx
+│   │   │   ├── active/
+│   │   │   │   └── page.tsx (Live trips)
+│   │   │   └── [id]/
+│   │   │       └── page.tsx
+│   │   ├── payments/
+│   │   │   ├── page.tsx
+│   │   │   ├── disputes/
+│   │   │   │   └── page.tsx
+│   │   │   └── payouts/
+│   │   │       └── page.tsx
+│   │   ├── support/
+│   │   │   ├── page.tsx (All tickets)
+│   │   │   ├── chat/
+│   │   │   │   └── [id]/
+│   │   │   │       └── page.tsx
+│   │   │   └── lost-found/
+│   │   │       └── page.tsx
+│   │   ├── analytics/
+│   │   │   └── page.tsx
+│   │   ├── promo-codes/
+│   │   │   └── page.tsx
+│   │   └── settings/
+│   │       └── page.tsx
+├── components/
+│   ├── ui/ (shadcn/ui components - button, card, dialog, etc.)
+│   ├── dashboard/
+│   │   ├── StatsCards.tsx
+│   │   ├── RevenueChart.tsx
+│   │   ├── RecentActivity.tsx
+│   │   └── TopDrivers.tsx
+│   ├── drivers/
+│   │   ├── DriverTable.tsx
+│   │   ├── DriverVerificationForm.tsx
+│   │   ├── DriverDocuments.tsx
+│   │   └── DriverEarnings.tsx
+│   ├── bookings/
+│   │   ├── LiveMap.tsx
+│   │   ├── BookingTable.tsx
+│   │   ├── TripDetails.tsx
+│   │   └── BookingFilters.tsx
+│   ├── common/
+│   │   ├── DataTable.tsx (Generic with sorting/filtering)
+│   │   ├── FileUpload.tsx
+│   │   ├── ConfirmDialog.tsx
+│   │   └── ErrorBoundary.tsx
+│   └── layout/
+│       ├── Sidebar.tsx
+│       ├── Header.tsx
+│       └── MobileNav.tsx
+├── lib/
+│   ├── supabase/
+│   │   ├── client.ts (Server & browser clients)
+│   │   ├── middleware.ts (Auth check)
+│   │   └── types.ts (Database types from Supabase)
+│   ├── hooks/
+│   │   ├── useSupabaseQuery.ts
+│   │   ├── useRealtimeSubscription.ts
+│   │   ├── useDebounce.ts
+│   │   └── usePermissions.ts
+│   ├── utils/
+│   │   ├── format.ts (currency, date formatting)
+│   │   ├── validators.ts (Zod schemas)
+│   │   └── export.ts (CSV/PDF export)
+│   └── config/
+│       ├── site.ts (Site metadata)
+│       └── navigation.ts (Sidebar links)
+├── public/
+│   └── (static assets)
+├── middleware.ts (Auth + RBAC)
+├── next.config.js
+├── tailwind.config.js
+├── .env.local
+└── types/
+    └── database.types.ts (Generated from Supabase)
+```
+
+## ENVIRONMENT VARIABLES
+```env
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+
+# NextAuth
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=your_secret_key
+
+# Mapbox (better than Google Maps for admin)
+NEXT_PUBLIC_MAPBOX_TOKEN=your_mapbox_token
+
+# Stripe
+STRIPE_SECRET_KEY=sk_live_xxx
+STRIPE_WEBHOOK_SECRET=whsec_xxx
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_live_xxx
+
+# OneSignal (push notifications)
+ONESIGNAL_APP_ID=your_app_id
+ONESIGNAL_API_KEY=your_api_key
+```
+
+## DATABASE SCHEMA (Supabase PostgreSQL)
+
+```sql
+-- IMPORTANT: Run these migrations in Supabase SQL editor
+
+-- Enable necessary extensions
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+-- Admins table (extends auth.users)
+CREATE TABLE public.admins (
+  id UUID REFERENCES auth.users(id) PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  full_name TEXT NOT NULL,
+  role TEXT CHECK (role IN ('super_admin', 'support', 'finance', 'dispatcher')) NOT NULL,
+  permissions JSONB DEFAULT '[]'::jsonb,
+  last_login TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- Driver verification queue
+CREATE TABLE public.driver_verifications (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  driver_id UUID REFERENCES public.drivers(id),
+  status TEXT CHECK (status IN ('pending', 'approved', 'rejected', 'needs_info')),
+  submitted_at TIMESTAMPTZ DEFAULT now(),
+  reviewed_by UUID REFERENCES public.admins(id),
+  reviewed_at TIMESTAMPTZ,
+  rejection_reason TEXT,
+  document_checks JSONB,
+  notes TEXT
+);
+
+-- Support tickets
+CREATE TABLE public.support_tickets (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES public.profiles(id),
+  user_role TEXT CHECK (user_role IN ('passenger', 'driver')),
+  category TEXT CHECK (category IN ('ride_issue', 'payment', 'driver_behavior', 'technical', 'lost_found', 'other')),
+  priority TEXT CHECK (priority IN ('low', 'medium', 'high', 'urgent')),
+  status TEXT CHECK (status IN ('open', 'in_progress', 'resolved', 'closed')),
+  subject TEXT,
+  description TEXT,
+  assigned_to UUID REFERENCES public.admins(id),
+  resolved_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- Support messages (real-time chat)
+CREATE TABLE public.support_messages (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  ticket_id UUID REFERENCES public.support_tickets(id) ON DELETE CASCADE,
+  sender_type TEXT CHECK (sender_type IN ('admin', 'user')),
+  sender_id UUID,
+  message TEXT,
+  attachments TEXT[],
+  is_read BOOLEAN DEFAULT false,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- Enable Realtime for support_messages
+ALTER TABLE public.support_messages REPLICA IDENTITY FULL;
+
+-- Payouts table (Stripe Connect)
+CREATE TABLE public.payouts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  driver_id UUID REFERENCES public.drivers(id),
+  amount DECIMAL(10,2) NOT NULL,
+  stripe_transfer_id TEXT,
+  status TEXT CHECK (status IN ('pending', 'processing', 'completed', 'failed')),
+  period_start DATE,
+  period_end DATE,
+  processed_by UUID REFERENCES public.admins(id),
+  processed_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- Dispute management
+CREATE TABLE public.disputes (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  booking_id UUID REFERENCES public.bookings(id),
+  raised_by UUID REFERENCES public.profiles(id),
+  raised_by_role TEXT CHECK (raised_by_role IN ('passenger', 'driver')),
+  type TEXT CHECK (type IN ('fare_dispute', 'route_dispute', 'damage', 'other')),
+  status TEXT CHECK (status IN ('open', 'investigating', 'resolved', 'dismissed')),
+  admin_notes TEXT,
+  refund_amount DECIMAL(10,2),
+  resolution TEXT,
+  created_at TIMESTAMPTZ DEFAULT now(),
+  resolved_at TIMESTAMPTZ
+);
+
+-- Fraud alerts
+CREATE TABLE public.fraud_alerts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  alert_type TEXT CHECK (alert_type IN ('ghost_trip', 'fake_booking', 'location_spoofing', 'promo_abuse')),
+  severity TEXT CHECK (severity IN ('low', 'medium', 'high', 'critical')),
+  user_id UUID REFERENCES public.profiles(id),
+  booking_id UUID REFERENCES public.bookings(id),
+  details JSONB,
+  is_resolved BOOLEAN DEFAULT false,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- Analytics cache (pre-aggregated for performance)
+CREATE TABLE public.analytics_daily (
+  date DATE PRIMARY KEY,
+  total_bookings INT,
+  total_revenue DECIMAL(10,2),
+  active_drivers INT,
+  active_passengers INT,
+  avg_rating_passenger DECIMAL(3,2),
+  avg_rating_driver DECIMAL(3,2),
+  cancellation_rate DECIMAL(5,2),
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+-- Create indexes for performance
+CREATE INDEX idx_bookings_status ON public.bookings(status);
+CREATE INDEX idx_bookings_created_at ON public.bookings(created_at);
+CREATE INDEX idx_drivers_is_approved ON public.drivers(is_approved);
+CREATE INDEX idx_drivers_is_online ON public.drivers(is_online);
+CREATE INDEX idx_support_tickets_status ON public.support_tickets(status);
+CREATE INDEX idx_payouts_driver_id ON public.payouts(driver_id);
+```
+
+## ROW LEVEL SECURITY (RLS) POLICIES
+```sql
+-- Admins can read all profiles
+CREATE POLICY "Admins can read all profiles" ON public.profiles
+  FOR SELECT USING (auth.role() = 'authenticated' AND EXISTS (
+    SELECT 1 FROM public.admins WHERE id = auth.uid()
+  ));
+
+-- Only admins can update driver verification status
+CREATE POLICY "Only admins can update driver verification" ON public.driver_verifications
+  FOR UPDATE USING (EXISTS (SELECT 1 FROM public.admins WHERE id = auth.uid()));
+
+-- Support staff can read/manage tickets
+CREATE POLICY "Support staff ticket access" ON public.support_tickets
+  FOR ALL USING (EXISTS (
+    SELECT 1 FROM public.admins WHERE id = auth.uid() AND role IN ('support', 'super_admin')
+  ));
+```
+
+## FEATURE IMPLEMENTATION (IN ORDER)
+
+### PHASE 1: Authentication & Layout (Day 1-2)
+1. **NextAuth.js Setup with Supabase**
+   - Configure NextAuth with Supabase provider
+   - Create login page with email/password
+   - Implement protected routes middleware
+   - Role-based redirects (admin/support/finance)
+
+2. **Dashboard Layout**
+   - Sidebar navigation with all sections
+   - Top header with user menu, notifications
+   - Mobile-responsive drawer
+   - Dark/light mode toggle (shadcn/ui)
+
+### PHASE 2: Real-time Fleet Tracking (Day 3-4)
+3. **Live Map Component**
+   - Mapbox GL JS integration
+   - Display all active drivers as markers
+   - Real-time position updates via Supabase Realtime
+   - Driver info popup on marker click
+   - Show active trips with polylines
+   - Filter drivers by status/zone
+
+4. **Driver Management**
+   - List all drivers with sorting/filtering
+   - Driver details page (profile, documents, earnings, ratings)
+   - Force driver offline (override)
+   - Driver location history (last 24 hours)
+   - Driver performance metrics
+
+### PHASE 3: Verification Queue (Day 5-6)
+5. **Driver Verification System**
+   - Queue of pending driver registrations
+   - Document viewer (license, registration, selfie, vehicle photos)
+   - Approve/Reject with reason
+   - Send notification to driver (OneSignal)
+   - Verification history log
+   - Bulk actions (verify multiple)
+
+6. **Vehicle Management**
+   - List all vehicles
+   - Vehicle details (photos, registration, insurance expiry)
+   - Flag expired documents
+   - Vehicle inspection reports (if applicable)
+
+### PHASE 4: Booking & Payment Management (Day 7-8)
+7. **Booking Administration**
+   - All bookings table with advanced filters
+   - Booking details view (map route, timeline, driver/passenger info)
+   - Cancel booking (admin override)
+   - Adjust fare (with reason)
+   - View ride audit log (location points every 10 seconds)
+
+8. **Payment & Payout Management**
+   - Transaction history across all users
+   - Dispute management dashboard
+   - Refund processing (full/partial)
+   - Driver payout overview
+   - Process bulk payouts (Stripe Connect)
+   - Generate payout reports (CSV/PDF)
+
+### PHASE 5: Support System (Day 9-10)
+9. **Ticket Management**
+   - Support ticket queue with priority
+   - Real-time chat interface (Supabase Realtime)
+   - Canned responses (quick replies)
+   - Ticket assignment to support agents
+   - SLAs and escalation rules
+   - Attachment viewer
+
+10. **Lost & Found Portal**
+    - Lost item reports from passengers
+    - Match with driver reports
+    - Communication thread
+    - Resolution tracking
+
+### PHASE 6: Analytics & Reporting (Day 11-12)
+11. **Analytics Dashboard**
+    - Real-time KPIs (Active rides, online drivers, revenue today)
+    - Revenue trends (daily/weekly/monthly)
+    - Driver acquisition chart
+    - User retention metrics
+    - Cancellation rate breakdown
+    - Peak hours heatmap
+    - Export reports (PDF/CSV)
+
+12. **Fraud Detection Dashboard**
+    - Real-time fraud alerts
+    - Flagged trips for review
+    - Driver scorecards (based on multiple metrics)
+    - Geo-fence violations
+    - Promo code abuse detection
+
+### PHASE 7: Promo Codes & Settings (Day 13)
+13. **Promo Code Management**
+    - Create/edit promo codes
+    - Usage limits (per user, total)
+    - Minimum fare requirements
+    - Schedule (start/end dates)
+    - Analytics (redemption rate, revenue impact)
+
+14. **System Settings**
+    - Fare calculation rules (base fare, per km, per minute)
+    - Surge pricing zones (define polygons on map)
+    - Commission rates (platform fee)
+    - Support hours configuration
+    - Notification templates
+
+## COMPONENT SPECIFICATIONS
+
+### DataTable Component (Generic)
+```typescript
+interface DataTableProps<T> {
+  data: T[];
+  columns: ColumnDef<T>[];
+  searchPlaceholder?: string;
+  filterableColumns?: string[];
+  sortableColumns?: string[];
+  pagination?: boolean;
+  pageSize?: number;
+  exportable?: boolean;
+  onRowClick?: (row: T) => void;
+}
+```
+
+### LiveMap Component
+```typescript
+interface LiveMapProps {
+  drivers: Driver[];
+  activeTrips: Trip[];
+  selectedDriver?: string;
+  onDriverSelect?: (driverId: string) => void;
+  center?: [number, number];
+  zoom?: number;
+}
+```
+
+### DriverVerificationForm
+```typescript
+interface VerificationQueueProps {
+  onApprove: (driverId: string, notes: string) => Promise<void>;
+  onReject: (driverId: string, reason: string) => Promise<void>;
+  onRequestInfo: (driverId: string, questions: string[]) => Promise<void>;
+}
+```
+
+## API ROUTES (Next.js API Routes)
+
+### /api/drivers/verify (POST)
+```typescript
+// Admin approval/rejection
+export async function POST(req: Request) {
+  const { driverId, status, reason, notes } = await req.json();
+  // Update verification status
+  // Send push notification to driver
+  // Return updated driver object
+}
+```
+
+### /api/bookings/[id]/adjust-fare (PATCH)
+```typescript
+// Admin fare adjustment
+export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+  const { newFare, reason } = await req.json();
+  // Update booking fare
+  // Create audit log
+  // Notify passenger
+}
+```
+
+### /api/payouts/process (POST)
+```typescript
+// Bulk payout processing
+export async function POST(req: Request) {
+  const { driverIds, periodStart, periodEnd } = await req.json();
+  // Calculate earnings for period
+  // Process Stripe Connect transfers
+  // Create payout records
+}
+```
+
+### /api/support/tickets/[id]/realtime (GET)
+```typescript
+// SSE endpoint for real-time chat
+export async function GET(req: Request, { params }: { params: { id: string } }) {
+  // Setup Supabase Realtime subscription
+  // Stream messages via SSE
+}
+```
+
+## CUSTOM HOOKS
+
+### useSupabaseQuery
+```typescript
+function useSupabaseQuery<T>(
+  key: string[],
+  queryFn: () => Promise<T>,
+  options?: UseQueryOptions
+) {
+  return useQuery({
+    queryKey: key,
+    queryFn: queryFn,
+    staleTime: 1000 * 60, // 1 minute
+    ...options
+  });
+}
+```
+
+### useRealtimeSubscription
+```typescript
+function useRealtimeSubscription<T>(
+  table: string,
+  filter?: { column: string; value: string },
+  onInsert?: (data: T) => void,
+  onUpdate?: (data: T) => void
+) {
+  useEffect(() => {
+    const subscription = supabase
+      .channel(table)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table }, 
+        (payload) => onInsert?.(payload.new as T))
+      .subscribe();
+    
+    return () => { subscription.unsubscribe(); };
+  }, [table]);
+}
+```
+
+## UI REQUIREMENTS (shadcn/ui)
+
+### Theme Configuration
+```typescript
+// tailwind.config.js
+module.exports = {
+  darkMode: ["class"],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        border: "hsl(var(--border))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+      },
+    },
+  },
+};
+```
+
+### Layout Specification
+- **Sidebar**: Collapsible, 240px expanded, 72px collapsed
+- **Header**: Fixed height 64px, sticky
+- **Main Content**: Padding 24px, max-width 1440px
+- **Mobile Breakpoint**: < 768px (stack sidebar in drawer)
+
+## PERFORMANCE REQUIREMENTS
+1. **SSR for initial data** (use Next.js server components where possible)
+2. **Virtual scrolling** for tables with 1000+ rows (TanStack Table)
+3. **Infinite scroll** for support tickets
+4. **Image optimization** (Next.js Image component)
+5. **Code splitting** by routes (Next.js automatic)
+6. **Debounced search inputs** (300ms delay)
+7. **Memoized components** (React.memo for heavy tables)
+8. **Lazy load charts** (dynamic import)
+
+## ERROR HANDLING
+```typescript
+// Global error boundary
+class ErrorBoundary extends React.Component {
+  componentDidCatch(error: Error) {
+    console.error('Admin dashboard error:', error);
+    // Send to error tracking (Sentry)
+  }
+  
+  render() {
+    if (this.state.hasError) {
+      return <ErrorFallback />;
+    }
+    return this.props.children;
+  }
+}
+```
+
+## SECURITY REQUIREMENTS
+1. **Row Level Security (RLS)** enforced in Supabase
+2. **Middleware authentication** for all routes
+3. **Role-based access control** (super_admin > admin > support > finance)
+4. **API rate limiting** (upstash/redis)
+5. **Input sanitization** (Zod validation)
+6. **CSRF protection** (Next.js built-in)
+7. **Session timeout** (30 minutes inactivity)
+8. **Audit logging** (admin actions logged to Supabase)
+
+## TESTING REQUIREMENTS
+```bash
+# Unit tests (Jest + React Testing Library)
+npm run test
+
+# E2E tests (Playwright)
+npm run test:e2e
+
+# Component tests (Storybook)
+npm run storybook
+```
+
+## BUILD & DEPLOYMENT
+```json
+// vercel.json
+{
+  "buildCommand": "pnpm build",
+  "installCommand": "pnpm install",
+  "framework": "nextjs",
+  "regions": ["iad1", "lhr1"],
+  "functions": {
+    "api/*.ts": {
+      "maxDuration": 10
+    }
+  }
+}
+```
+
+## DELIVERABLES
+1. Complete Next.js 14 codebase with all files organized as specified
+2. TypeScript types generated from Supabase schema
+3. Migration SQL file (all tables + RLS policies + indexes)
+4. Environment variables template (.env.example)
+5. README with setup instructions:
+   - Clone repo
+   - Install dependencies (pnpm install)
+   - Copy .env.example to .env.local
+   - Run Supabase migrations
+   - Start dev server (pnpm dev)
+6. Deployment guide (Vercel + Supabase)
+7. Test coverage report (minimum 70%)
+
+## CONSTRAINTS
+- **Do NOT use** Firebase, Firestore, or any Google Firebase products
+- **Do NOT use** paid charting libraries (use Recharts + Tremor)
+- **Must support** 100+ concurrent users with real-time updates
+- **Must be** mobile-responsive (support tablet management)
+- **Must be** accessible (WCAG 2.1 AA compliant)
+- **Must use** TypeScript with strict mode enabled
+
+## START CODING
+Begin by generating:
+1. `package.json` with all dependencies
+2. `tailwind.config.js` with shadcn/ui configuration
+3. `middleware.ts` for authentication
+4. `lib/supabase/client.ts` (browser client)
+5. `app/(auth)/login/page.tsx` (login page)
+6. `app/(dashboard)/layout.tsx` (main dashboard layout)
+
+Generate production-ready, fully functional code following all specifications. Use shadcn/ui components (button, card, dialog, table, form) from their Radix UI primitives. Include proper error handling, loading states, and empty states for all components.
+```
+
+---
+
+## 🚀 How to Use This Super Prompt
+
+### Option 1: One-Shot Generation (Claude/GPT-4)
+```
+Paste the entire super prompt and say:
+"Generate the complete Next.js admin website following these specifications exactly. Start with Phase 1 (Authentication & Layout)."
+```
+
+### Option 2: Incremental (Cursor/Copilot)
+1. Create new Next.js project: `npx create-next-app@latest admin-cabs --typescript --tailwind --app`
+2. Install shadcn/ui: `npx shadcn-ui@latest init`
+3. Paste prompt as `PROMPT.md` in root
+4. Ask Copilot: "Implement Phase 1 from PROMPT.md"
+
+### Option 3: V0.dev + Manual
+1. Copy component specifications into v0.dev
+2. Generate shadcn/ui components
+3. Manually integrate with Supabase
+
+---
+
+## ✅ What This Prompt Produces
+
+| Feature | Status |
+|---------|--------|
+| **Authentication** | ✅ NextAuth + Supabase |
+| **Real-time maps** | ✅ Mapbox + Supabase Realtime |
+| **Driver verification** | ✅ Multi-step approval queue |
+| **Support chat** | ✅ Real-time ticketing system |
+| **Payment management** | ✅ Stripe Connect + disputes |
+| **Analytics** | ✅ Recharts + Tremor |
+| **Fraud detection** | ✅ Real-time alert system |
+| **Promo codes** | ✅ Full CRUD + analytics |
+| **Mobile responsive** | ✅ shadcn/ui + Tailwind |
+
+---
+
+## 📊 Comparison: Why This Stack Wins
+
+| Feature | Firebase Admin | **Supabase Admin (this)** |
+|---------|---------------|---------------------------|
+| Complex queries | ❌ Limited | ✅ Full SQL |
+| Real-time maps | ⚠️ Requires separate DB | ✅ Built-in Realtime |
+| Multi-tenant | ⚠️ Complex | ✅ RLS native |
+| Reporting | ❌ Manual aggregation | ✅ PostgreSQL aggregates |
+| Cost at scale | 💸 Per read/write | 💰 Flat rate |
+
+---
+
+## 🎯 Next Steps After Getting Code
+
+```bash
+# 1. Install dependencies
+pnpm install
+
+# 2. Set up Supabase
+# Run the SQL migrations in Supabase SQL editor
+
+# 3. Generate TypeScript types
+npx supabase gen types typescript --project-id your-project-id > types/database.types.ts
+
+# 4. Start development
+pnpm dev
+
+# 5. Deploy to Vercel
+vercel --prod
+```
+
+Want me to **generate the complete login page** or **real-time map component** from this super prompt?
